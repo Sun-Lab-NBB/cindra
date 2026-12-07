@@ -2,6 +2,8 @@ from typing import Literal
 from pathlib import Path
 from collections.abc import Callable as Callable
 
+import click
+
 from .mcp_server import run_server as run_server
 from ..dataclasses import (
     PipelineType as PipelineType,
@@ -18,8 +20,18 @@ from ..orchestration import (
 )
 
 CONTEXT_SETTINGS: dict[str, int]
+_MCP_SERVERS: dict[str, str]
+_CLI_REFERENCE_SKILL: str
+_AGENT_REPLACEMENTS: dict[str, str | None]
 
 def report_command_failure[**P](command: Callable[P, None]) -> Callable[P, None]: ...
+
+class AgentGuardedGroup(click.Group):
+    group_class = type
+    def resolve_command(
+        self, ctx: click.Context, args: list[str]
+    ) -> tuple[str | None, click.Command | None, list[str]]: ...
+
 def cindra_cli() -> None: ...
 @report_command_failure
 def cindra_mcp(transport: Literal["stdio", "sse", "streamable-http"]) -> None: ...

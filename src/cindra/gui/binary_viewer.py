@@ -532,9 +532,12 @@ class BinaryPlayer(QMainWindow):
                 position_x = position.x()
                 is_time_plot = True
             # Double-click on the main image resets the zoom to fit the full frame.
-            elif item == self._main_view_box:
-                if event.button() == QtCore.Qt.MouseButton.LeftButton and event.double():  # type: ignore[attr-defined]
-                    self._zoom_image()
+            elif (
+                item == self._main_view_box
+                and event.button() == QtCore.Qt.MouseButton.LeftButton  # type: ignore[attr-defined]
+                and event.double()  # type: ignore[attr-defined]
+            ):
+                self._zoom_image()
             # For time-series plots, a single click seeks to that frame. A double click resets the x-axis zoom to the
             # full recording range.
             if is_time_plot and event.button() == QtCore.Qt.MouseButton.LeftButton:  # type: ignore[attr-defined]

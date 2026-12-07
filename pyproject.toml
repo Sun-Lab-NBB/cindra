@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 # Project metadata section. Provides the general ID information about the project.
 [project]
 name = "cindra"
-version = "2.0.1"
+version = "2.0.2"
 description = "Provides pipelines for processing neural imaging data and tracking Regions of Interest across multiple recordings."
 readme = "README.md"
 license = "GPL-3.0-only"
@@ -82,7 +82,7 @@ dependencies = [
 
     # Ataraxis
     "ataraxis-time>=7,<8",
-    "ataraxis-base-utilities>=7,<8",
+    "ataraxis-base-utilities>=7.1,<8",   # 7.1 first exports guard_agent_call
     "ataraxis-data-structures>=7.2,<8",  # 7.2 first accepts 'maximum_thread_count' in the worker thread limiters
 
     # Runtime Utilities
@@ -121,6 +121,7 @@ dev = [
 
     # Development Automation
     "ataraxis-automation>=9,<10",
+    "pytest>=9,<9.2",  # 9.2 ignores the node ID rewrite through which pytest-xdist 3.8 applies xdist_group markers
 
     # Types
     "scipy-stubs>=1,<2",

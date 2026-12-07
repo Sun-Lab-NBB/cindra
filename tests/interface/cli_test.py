@@ -6,17 +6,101 @@ import re
 from typing import TYPE_CHECKING, Any
 
 import click
+import pytest
 from click.testing import Result, CliRunner
 from ataraxis_base_utilities import error_format
 
 from cindra.interface import cli
 from cindra.dataclasses import MultiRecordingConfiguration, SingleRecordingConfiguration
-from cindra.interface.cli import cindra_cli, report_command_failure
+from cindra.interface.cli import _AGENT_REPLACEMENTS, AgentGuardedGroup, cindra_cli, report_command_failure
+from cindra.interface.gui_cli import cindra_gui
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-    import pytest
+
+@pytest.fixture(autouse=True)
+def human_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Removes the AI agent environment variables, so that each test starts from a human caller."""
+    for variable in ("CLAUDECODE", "CLAUDE_CODE_CHILD_SESSION", "ATARAXIS_AGENT_CLI"):
+        monkeypatch.delenv(name=variable, raising=False)
+
+
+class TestAgentGuard:
+    """Tests the refusal of AI agent calls to the commands replaced by MCP tools."""
+
+    def test_replacements_cover_every_command(self) -> None:
+        """Verifies that every command of both CLIs carries a replacement entry and every entry names a command."""
+        commands = {
+            **_collect_commands(group=cindra_cli, path="cindra"),
+            **_collect_commands(group=cindra_gui, path="cindra-gui"),
+        }
+
+        assert {path for path, command in commands.items() if not isinstance(command, click.Group)} == set(
+            _AGENT_REPLACEMENTS
+        )
+        assert isinstance(cindra_cli, AgentGuardedGroup)
+        assert isinstance(cindra_gui, AgentGuardedGroup)
+        assert all(
+            isinstance(command, AgentGuardedGroup) for command in commands.values() if isinstance(command, click.Group)
+        )
+
+    @pytest.mark.parametrize(
+        "environment, group, arguments, expected",
+        [
+            ({}, cindra_cli, ["gpu"], "gpu"),
+            ({"CLAUDECODE": "1"}, cindra_cli, ["gpu"], "gpu"),
+            ({"CLAUDE_CODE_CHILD_SESSION": "1", "ATARAXIS_AGENT_CLI": "1"}, cindra_cli, ["gpu"], "gpu"),
+            ({"CLAUDE_CODE_CHILD_SESSION": "1"}, cindra_cli, ["gpu", "--help"], "gpu"),
+            ({"CLAUDE_CODE_CHILD_SESSION": "1"}, cindra_cli, ["omp"], "omp"),
+            ({"CLAUDE_CODE_CHILD_SESSION": "1"}, cindra_cli, ["mcp"], "mcp"),
+            ({"CLAUDE_CODE_CHILD_SESSION": "1"}, cindra_gui, ["mcp"], "mcp"),
+        ],
+    )
+    def test_allowed_calls_pass(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        environment: dict[str, str],
+        group: click.Group,
+        arguments: list[str],
+        expected: str,
+    ) -> None:
+        """Verifies that human, MCP server, override, help, and unreplaced command calls pass the guard."""
+        for variable, value in environment.items():
+            monkeypatch.setenv(name=variable, value=value)
+
+        _, command, _ = group.resolve_command(ctx=click.Context(command=group, info_name=group.name), args=arguments)
+
+        assert command is not None
+        assert command.name == expected
+
+    @pytest.mark.parametrize(
+        "group, arguments, command, tool, server",
+        [
+            (cindra_cli, ["run"], "cindra run", "execute_full_pipeline_tool", "cindra-mcp"),
+            (cindra_cli, ["configure"], "cindra configure", "generate_config_file_tool", "cindra-mcp"),
+            (cindra_gui, ["roi"], "cindra-gui roi", "launch_viewer_tool", "cindra-gui"),
+        ],
+    )
+    def test_agent_call_is_refused(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        group: click.Group,
+        arguments: list[str],
+        command: str,
+        tool: str,
+        server: str,
+    ) -> None:
+        """Verifies that an AI agent's call to a replaced command is refused before the command runs."""
+        monkeypatch.setenv(name="CLAUDE_CODE_CHILD_SESSION", value="1")
+
+        result = CliRunner().invoke(cli=group, args=arguments)
+
+        assert isinstance(result.exception, PermissionError)
+        assert f"'{command}'" in str(result.exception)
+        assert tool in str(result.exception)
+        assert f"the {server} MCP server" in str(result.exception)
+        assert "cindra:cli-reference" in str(result.exception)
 
 
 class TestConfigureCommand:
@@ -175,6 +259,16 @@ class TestErrorReporting:
         result = CliRunner().invoke(cli=cindra_cli, args=["configure", "--pipeline", "not-a-pipeline"])
 
         assert result.exit_code == 2
+
+
+def _collect_commands(group: click.Group, path: str) -> dict[str, click.Command]:
+    """Maps the full name of every command and subgroup below the group to its Click object."""
+    commands: dict[str, click.Command] = {}
+    for name, command in group.commands.items():
+        commands[f"{path} {name}"] = command
+        if isinstance(command, click.Group):
+            commands.update(_collect_commands(group=command, path=f"{path} {name}"))
+    return commands
 
 
 def _configure(output_path: Path, name: str | None = None) -> Result:

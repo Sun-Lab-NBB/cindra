@@ -3,6 +3,7 @@ from pathlib import Path
 
 from .cli import (
     CONTEXT_SETTINGS as CONTEXT_SETTINGS,
+    AgentGuardedGroup as AgentGuardedGroup,
     report_command_failure as report_command_failure,
 )
 from ..gui import (
