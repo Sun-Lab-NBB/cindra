@@ -3,7 +3,7 @@ import importlib.metadata
 
 # -- Project information -----------------------------------------------------
 project = 'cindra'
-copyright = '2026, Sun (NeuroAI) lab'
+copyright = '2025-2026, Cornell University'
 author = 'Ivan Kondratyev, Natalie Yeung'
 # Extracts the project version from the metadata .toml file.
 release = importlib.metadata.version("cindra")

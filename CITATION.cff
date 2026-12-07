@@ -1,0 +1,70 @@
+cff-version: 1.2.0
+message: >-
+  If you use cindra, please cite it using the metadata below, together with the suite2p preprint and the orthogonalized
+  state machine study listed under references.
+title: cindra
+type: software
+authors:
+  - given-names: Ivan
+    family-names: Kondratyev
+  - given-names: Natalie
+    family-names: Yeung
+version: 2.0.2
+date-released: 2026-12-07
+license: GPL-3.0-only
+repository-code: "https://github.com/Sun-Lab-NBB/cindra"
+references:
+  - type: article
+    title: Extracting large-scale neural activity with Suite2p
+    authors:
+      - given-names: Carsen
+        family-names: Stringer
+      - given-names: Chris
+        family-names: Ki
+      - given-names: Nicholas
+        family-names: Del Grosso
+      - given-names: Paul
+        family-names: LaFosse
+      - given-names: Qingqing
+        family-names: Zhang
+      - given-names: Lin
+        family-names: Zhong
+      - given-names: Marius
+        family-names: Pachitariu
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.02.04.703741
+  - type: article
+    title: Learning produces an orthogonalized state machine in the hippocampus
+    authors:
+      - given-names: Weinan
+        family-names: Sun
+      - given-names: Johan
+        family-names: Winnubst
+      - given-names: Maanasa
+        family-names: Natrajan
+      - given-names: Chongxi
+        family-names: Lai
+      - given-names: Koichiro
+        family-names: Kajikawa
+      - given-names: Arco
+        family-names: Bast
+      - given-names: Michalis
+        family-names: Michaelos
+      - given-names: Rachel
+        family-names: Gattoni
+      - given-names: Carsen
+        family-names: Stringer
+      - given-names: Daniel
+        family-names: Flickinger
+      - given-names: James E.
+        family-names: Fitzgerald
+      - given-names: Nelson
+        family-names: Spruston
+    journal: Nature
+    volume: 640
+    issue: 8057
+    start: 165
+    end: 175
+    year: 2025
+    doi: 10.1038/s41586-024-08548-w
