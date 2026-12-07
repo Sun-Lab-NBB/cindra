@@ -1,0 +1,18 @@
+cindra is a modified version of suite2p, forked at commit fd75275 (January 2,
+2025) and substantially rewritten since. It also contains code derived from
+multiday-suite2p and pirt. The built-in ROI classifier and the default
+single-recording parameter set come from suite2p.
+
+Copyright (C) 2018-2025 Howard Hughes Medical Institute (suite2p)
+Copyright (C) 2023 Howard Hughes Medical Institute (multiday-suite2p)
+Copyright (C) 2010-2017 Almar Klein, University of Twente (pirt)
+Copyright (C) 2025-2026 Cornell University (modifications and additions)
+
+suite2p was authored by Carsen Stringer and Marius Pachitariu.
+cindra was authored by Ivan Kondratyev and Natalie Yeung.
+
+Licensed under the GNU General Public License, version 3 only. See LICENSE.
+
+If you use cindra, please also cite suite2p (Stringer et al., bioRxiv, 2026,
+doi:10.64898/2026.02.04.703741) and the orthogonalized state machine study
+(Sun et al., Nature 640, 165-175, 2025, doi:10.1038/s41586-024-08548-w).

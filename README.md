@@ -70,6 +70,7 @@ ___
 - [Developers](#developers)
 - [Versioning](#versioning)
 - [Authors](#authors)
+- [Citation](#citation)
 - [License](#license)
 - [Acknowledgments](#acknowledgments)
 
@@ -1099,30 +1100,43 @@ ___
 
 ___
 
+## Citation
+
+If you use cindra, please also cite the suite2p preprint and the OSM study, whose methods the library implements. The
+[CITATION.cff](CITATION.cff) file carries these references, together with the metadata for citing cindra itself.
+
+- Stringer, C., Ki, C., Del Grosso, N., LaFosse, P., Zhang, Q., Zhong, L., & Pachitariu, M. (2026). Extracting
+  large-scale neural activity with Suite2p. *bioRxiv*. https://doi.org/10.64898/2026.02.04.703741
+- Sun, W., Winnubst, J., Natrajan, M., Lai, C., Kajikawa, K., Bast, A., Michaelos, M., Gattoni, R., Stringer, C.,
+  Flickinger, D., Fitzgerald, J. E., & Spruston, N. (2025). Learning produces an orthogonalized state machine in the
+  hippocampus. *Nature*, 640, 165-175. https://doi.org/10.1038/s41586-024-08548-w
+
+___
+
 ## License
 
-This project is licensed under the GPL-3.0-only License: see the [LICENSE](LICENSE) file for details.
+This project is licensed under the GPL-3.0-only License: see the [LICENSE](LICENSE) file for details. The
+[NOTICE](NOTICE) file carries the copyright notices below and ships with every installed copy of the library.
 
-Cindra began as a fork of [suite2p](https://github.com/MouseLand/suite2p) and has since been rewritten throughout. This
-repository keeps the suite2p commit history, which dates every change. The single-recording pipeline algorithms
-reimplemented in this library originate from suite2p. All original suite2p rights belong to the original authors and
-fall under the following copyright notice: **Copyright (C) 2023 Howard Hughes Medical Institute Janelia Research Campus,
-the labs of Carsen Stringer and Marius Pachitariu.**
+Cindra is a modified version of [suite2p](https://github.com/MouseLand/suite2p), forked at commit
+[fd75275](https://github.com/MouseLand/suite2p/commit/fd752759914b90a6c6d59d9447aa6c28294579bc) (January 2, 2025) and
+substantially rewritten since. This repository keeps the suite2p commit history, which dates every change. The built-in
+ROI classifier and the default single-recording parameter set come from suite2p. The suite2p code falls under the
+following copyright notice: **Copyright (C) 2018-2025 Howard Hughes Medical Institute.**
 
-For the original suite2p algorithm documentation, see the
+Suite2p was authored by Carsen Stringer and Marius Pachitariu. For the original suite2p algorithm documentation, see the
 [original suite2p settings reference](https://suite2p.readthedocs.io/en/latest/settings.html).
 
-The multi-recording tracking method reimplemented in this library originates from the
-[OSM study](https://www.nature.com/articles/s41586-024-08548-w). All original algorithm rights belong to the
-original authors.
+The multi-recording pipeline derives from [multiday-suite2p](https://github.com/sprustonlab/multiday-suite2p-public),
+the implementation of the tracking method published with the [OSM study](https://doi.org/10.1038/s41586-024-08548-w).
+The multiday-suite2p code falls under the following copyright notice: **Copyright (C) 2023 Howard Hughes Medical
+Institute.**
 
-The diffeomorphic registration algorithms reimplemented in this library originate from the
-[pirt](https://github.com/almarklein/pirt) library. Copyright 2010-2017 Almar Klein, University of Twente.
+The diffeomorphic registration algorithms derive from the [pirt](https://github.com/almarklein/pirt) library, whose code
+falls under the following copyright notice: **Copyright (C) 2010-2017 Almar Klein, University of Twente.**
 
-All implementation details in this library, including the rewritten code, the reimplementation of the above algorithms,
-the orchestration, parameter tracking, data caching, and agent interfaces, the codebase architecture, documentation,
-CLI, and GUI, belong to the cindra authors and fall under the following copyright notice: **Copyright © 2026 Sun
-(NeuroAI) lab, Authored by Ivan Kondratyev and Natalie Yeung.**
+The cindra modifications and additions fall under the following copyright notice: **Copyright (C) 2025-2026 Cornell
+University.** Cindra was authored by Ivan Kondratyev and Natalie Yeung.
 
 ___
 
