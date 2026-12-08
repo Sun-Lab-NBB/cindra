@@ -35,6 +35,30 @@ detailed tool usage, parameter reference, and troubleshooting.
 
 ---
 
+## Agent requirements
+
+Every operation covered by a `cindra-mcp` or `cindra-gui` MCP tool MUST go through that tool. The `cindra` and
+`cindra-gui` CLIs refuse an AI agent's call to every command that an MCP tool replaces, so the command line belongs to
+the user. `/cli-reference` documents the single-call override, which is reserved for a server that
+`/cindra-mcp-environment-setup` cannot restore.
+
+The tools below carry this plugin's core work, and the skill named beside each job owns its parameters and its workflow.
+
+| Job                             | Tools                                                                              | Owning skill                      |
+|---------------------------------|------------------------------------------------------------------------------------|-----------------------------------|
+| Prepare raw imaging data        | `generate_acquisition_parameters_file_tool`, `validate_recording_readiness_tool`   | `/acquisition-data-preparation`   |
+| Configure a pipeline            | `generate_config_file_tool`, `set_config_values_tool`, `validate_config_file_tool` | `/single-recording-configuration` |
+| Run single-recording processing | `prepare_single_recording_batch_tool`, then `execute_processing_jobs_tool`         | `/single-recording-processing`    |
+| Run multi-recording processing  | `prepare_multi_recording_batch_tool`, then `execute_processing_jobs_tool`          | `/multi-recording-processing`     |
+| Monitor a running batch         | `get_processing_jobs_status_tool`, `cancel_processing_jobs_tool`                   | `/single-recording-processing`    |
+| Inspect results in a viewer     | `launch_viewer_tool` on `cindra-gui`                                               | `/visualization`                  |
+
+Claude Code may defer MCP tools behind ToolSearch when many servers are installed, so a tool named above can be absent
+from your tool list. Load it by name through ToolSearch before concluding that the server is down, and invoke
+`/cindra-mcp-environment-setup` only when the search finds no `cindra-mcp` or `cindra-gui` tool.
+
+---
+
 ## Single-vs-multi-recording decision
 
 Determine which pipeline the user needs before planning any work.
